@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Dashboard Portafolio — 21 dic 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f3; --surface:#ffffff; --surface2:#eef1ee; --ink:#16211c; --muted:#5c6b62; --line:#dde3dd;
+  --accent:#0f6b4f; --accent2:#c49a2b; --navy:#1b2a4a; --pos:#0f7a4d; --neg:#b3372f; --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1412; --surface:#171e1a; --surface2:#1e2822; --ink:#e8ede9; --muted:#9fb0a5; --line:#2a352e;
+    --accent:#3cb68f; --accent2:#d9b45a; --navy:#8aa8d8; --pos:#4cc38a; --neg:#f08a80; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.pos{color:var(--pos)} .neg{color:var(--neg)}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+header.top{padding:20px 0 6px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.06;margin:0 0 10px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:16px;max-width:760px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font-size:13px;color:var(--muted)}
+.pill strong{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 6px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.kpi label{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kpi .val{font-size:27px;font-weight:700;letter-spacing:-.02em;margin:6px 0 4px;overflow-wrap:anywhere}
+.kpi p{margin:0;color:var(--muted);font-size:13px}
+.kpi.highlight{border-color:var(--accent);background:linear-gradient(180deg,var(--surface),var(--surface2))}
+section{margin-top:30px}
+.sec-head{margin-bottom:14px}
+h2{font-size:22px;margin:0;letter-spacing:-.01em}
+.sec-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{margin:0 0 14px;font-size:16px}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle;flex:none}
+.donut-wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.donut-legend{flex:1;min-width:230px}
+.donut-legend div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
+.donut-legend div:last-child{border-bottom:none}
+.donut-legend .amt{color:var(--muted);font-size:13px}
+.gl-row{display:grid;grid-template-columns:58px 1fr 118px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.gl-row:last-child{border-bottom:none}
+.gl-track{position:relative;height:12px;background:var(--surface2);border-radius:999px}
+.gl-track::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--line)}
+.gl-fill{position:absolute;top:0;height:100%;border-radius:999px}
+.gl-val{text-align:right;white-space:nowrap}
+.note{font-size:13.5px;color:var(--muted);background:var(--surface2);border-radius:12px;padding:14px 16px;margin-top:14px}
+.note strong{color:var(--ink)}
+.account-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.account{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.account .head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.account h3{margin:0;font-size:16px}
+.account .amt{font-size:23px;font-weight:700}
+.account .sharebar{height:8px;background:var(--surface2);border-radius:999px;margin:12px 0;overflow:hidden}
+.account .sharebar i{display:block;height:100%;background:var(--accent)}
+.account dl{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin:0;font-size:13.5px}
+.account dt{color:var(--muted)} .account dd{margin:0;text-align:right;font-family:"IBM Plex Mono",monospace}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ .chip[aria-pressed="true"]{color:#0c1512} }
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tfoot td{border-top:2px solid var(--line);border-bottom:none;font-weight:700}
+.num{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+th.num{text-align:right}
+.ticker{font-weight:700;font-size:15px}
+.company{color:var(--muted);font-size:12.5px}
+.acct-tag{color:var(--muted);font-size:12.5px}
+.subpct{font-size:12px;color:var(--muted)}
+footer{margin-top:34px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:900px){ .kpis{grid-template-columns:1fr 1fr} .grid2,.account-grid{grid-template-columns:1fr} }
+@media(max-width:640px){
+  .wrap{padding:18px 14px 44px}
+  .kpi .val{font-size:23px}
+  .gl-row{grid-template-columns:50px 1fr 104px}
+  thead{display:none} table,tbody,tfoot,tr,td{display:block;width:100%}
+  tbody tr,tfoot tr{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 12px}
+  td{border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:14px;text-align:right;padding:8px 2px}
+  td:last-child{border-bottom:none}
+  td:first-child{display:block;text-align:left}
+  td::before{content:attr(data-l);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:left;padding-top:2px}
+  td:first-child::before{display:none}
+  tfoot td:first-child{display:flex}
+  tfoot td:first-child::before{display:none}
+}
+@media print{ body{background:#fff} .card,.kpi,.account{break-inside:avoid} .controls{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>Dashboard del portafolio</h1>
+  <p class="sub">Foto completa de las cuatro cuentas de Schwab: valor actual, costo, ganancia o pérdida acumulada, cambio del día, distribución y efectivo disponible.</p>
+  <div class="meta">
+    <span class="pill"><strong>Corte:</strong> 21 de diciembre de 2026, 9:06–9:11 AM ET (8:06–8:11 AM CDMX)</span>
+    <span class="pill"><strong>Moneda:</strong> Dólares (USD)</span>
+    <span class="pill"><strong>Fuente:</strong> 4 archivos CSV de posiciones de Schwab</span>
+    <span class="pill"><strong>Cuentas:</strong> Activos Corto Plazo · Lia · NDX – SPY · Short Term</span>
+  </div>
+</header>
+
+<div class="kpis">
+  <div class="kpi highlight"><label>Valor total</label><div class="val mono">$77,209.26</div><p>Invertido $56,119.33 + efectivo $21,089.93.</p></div>
+  <div class="kpi"><label>Cambio del día</label><div class="val mono pos">+$1,022.34</div><p>ORCL aporta $717.32, el 70% del avance de hoy.</p></div>
+  <div class="kpi"><label>Ganancia acumulada</label><div class="val mono neg">−$5,925.43</div><p>−9.55% sobre un costo total de $62,044.76.</p></div>
+  <div class="kpi"><label>Efectivo disponible</label><div class="val mono">$21,089.93</div><p>27.3% del valor total, listo para comprar.</p></div>
+</div>
+
+<section aria-labelledby="dist-h">
+  <div class="sec-head"><h2 id="dist-h">Distribución por activo</h2>
+  <p>Porcentaje sobre el valor total ($77,209.26), incluyendo el efectivo. ORCL suma sus dos cuentas.</p></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Participación en el total</h3>
+      <div class="donut-wrap">
+        <svg id="donut" width="205" height="205" viewBox="0 0 42 42" role="img" aria-label="Gráfica de dona: efectivo 27.3 por ciento, ORCL 25.4 por ciento, SPYM 19 por ciento y el resto repartido entre ocho posiciones"></svg>
+        <div class="donut-legend" id="legend"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Ganancia / pérdida acumulada por posición</h3>
+      <div id="glbars"></div>
+      <div class="note"><strong>El arrastre está concentrado:</strong> URA (−$2,770.28) y QBTS (−$933.87) explican $3,704.15 de la pérdida total. En verde solo quedan META (+$356.39, +13.99%) y QQQM (+$87.09, +1.73%); ORCL consolidado va −$1,344.39 (−6.42%) porque la cuenta Short Term (−$1,811.93) pesa más que la ganancia de Activos Corto Plazo (+$467.54).</div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="cta-h">
+  <div class="sec-head"><h2 id="cta-h">Distribución por cuenta</h2>
+  <p>Valor, efectivo, costo y resultado de cada cuenta al corte.</p></div>
+  <div class="account-grid" id="accounts"></div>
+  <div class="note"><strong>Lectura rápida:</strong> Activos Corto Plazo es la cuenta más grande (40.4% del total) y también la que más efectivo guarda ($13,271.72, el 42.6% de esa cuenta). Short Term es la única sin efectivo: está 100% en ORCL. La cuenta más sana contra su costo es NDX – SPY (−1.35%), sostenida por los ETFs de índices SPYM y QQQM.</div>
+</section>
+
+<section aria-labelledby="det-h">
+  <div class="sec-head"><h2 id="det-h">Detalle de posiciones</h2>
+  <p>Las 11 posiciones tal como vienen en los CSV. ORCL aparece dos veces porque está en dos cuentas, con costos distintos. Filtra por cuenta con los botones.</p></div>
+  <div class="controls" id="filters" role="group" aria-label="Filtrar por cuenta"></div>
+  <div class="card" style="padding:8px 14px">
+    <table id="detail">
+      <thead><tr>
+        <th>Símbolo / Cuenta</th><th class="num">Cantidad</th><th class="num">Precio</th>
+        <th class="num">Valor</th><th class="num">% del total</th><th class="num">Costo</th>
+        <th class="num">Ganancia $ / %</th><th class="num">Cambio del día</th>
+      </tr></thead>
+      <tbody></tbody>
+      <tfoot><tr>
+        <td data-l="">Total (sin efectivo)</td><td class="num" data-l="Cantidad">—</td><td class="num" data-l="Precio">—</td>
+        <td class="num" data-l="Valor">$56,119.33</td><td class="num" data-l="% del total">72.68%</td>
+        <td class="num" data-l="Costo">$62,044.76</td>
+        <td class="num neg" data-l="Ganancia">−$5,925.43<br><span class="subpct">−9.55%</span></td>
+        <td class="num pos" data-l="Cambio del día">+$1,022.34</td>
+      </tr></tfoot>
+    </table>
+  </div>
+  <div class="note"><strong>ORCL consolidado:</strong> 156.7039 acciones entre las dos cuentas, valor $19,593.87, costo $20,938.26 (promedio $133.62 por acción), pérdida acumulada −$1,344.39 (−6.42%) y avance de hoy +$717.32. Es el 25.4% del valor total y el 34.9% de lo invertido: sigue siendo, por mucho, la posición principal. Para salir en tablas necesitaría cotizar en $133.62; al corte va en ~$125.04.</div>
+</section>
+
+<section aria-labelledby="cash-h">
+  <div class="sec-head"><h2 id="cash-h">Efectivo por cuenta</h2>
+  <p>Dinero sin invertir en cada cuenta, listo para nuevas compras.</p></div>
+  <div class="card" style="padding:8px 14px">
+    <table id="cash">
+      <thead><tr><th>Cuenta</th><th class="num">Efectivo</th><th class="num">% del efectivo total</th><th class="num">% de su cuenta</th></tr></thead>
+      <tbody></tbody>
+      <tfoot><tr><td data-l="">Total efectivo</td><td class="num" data-l="Efectivo">$21,089.93</td><td class="num" data-l="% del efectivo">100%</td><td class="num" data-l="% del total">27.32% del portafolio</td></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>Elaborado el 21 de diciembre de 2026 a partir de los cuatro CSV de posiciones de Schwab descargados entre las 9:06 y las 9:11 AM ET (Short Term 9:06, NDX – SPY 9:09, Lia 9:10, Activos Corto Plazo 9:11). Las filas «Positions Total» de cada archivo se excluyeron para no duplicar; los totales cuadran con la suma de posiciones más efectivo. Precios y valores son los del momento de la descarga, no en vivo.</p>
+</footer>
+</div>
+
+<script>
+var TOTAL=77209.26, CASH=21089.93;
+var assets=[
+ {t:"Efectivo",n:"Sin invertir",val:21089.93,c:"#c49a2b"},
+ {t:"ORCL",n:"Oracle",val:19593.87,c:"#0f6b4f",gain:-1344.39},
+ {t:"SPYM",n:"SPDR Portfolio S&P 500 ETF",val:14670.70,c:"#1b2a4a",gain:-358.50},
+ {t:"QQQM",n:"Invesco NASDAQ 100 ETF",val:5107.06,c:"#2f7ea6",gain:87.09},
+ {t:"SOXX",n:"iShares Semiconductor ETF",val:4373.23,c:"#7a9a3d",gain:-226.73},
+ {t:"URA",n:"Global X Uranium ETF",val:3115.00,c:"#b65d3a",gain:-2770.28},
+ {t:"META",n:"Meta Platforms",val:2904.40,c:"#5b7a8a",gain:356.39},
+ {t:"MSFT",n:"Microsoft",val:2804.28,c:"#8a6ea8",gain:-454.17},
+ {t:"AMZN",n:"Amazon.com",val:1767.00,c:"#3a9a8a",gain:-132.64},
+ {t:"QBTS",n:"D-Wave Quantum",val:932.13,c:"#a83a5a",gain:-933.87},
+ {t:"UBER",n:"Uber Technologies",val:851.66,c:"#6b7c8d",gain:-148.33}
+];
+var accounts=[
+ {name:"Activos Corto Plazo",val:31159.61,invested:17887.89,cash:13271.72,cost:21351.23,gain:-3463.34,gainpct:-16.22,day:423.06,holds:"ORCL, SOXX, URA y QBTS"},
+ {name:"NDX – SPY",val:23928.49,invested:19777.76,cash:4150.73,cost:20049.17,gain:-271.41,gainpct:-1.35,day:90.51,holds:"SPYM y QQQM"},
+ {name:"Lia",val:11994.82,invested:8327.34,cash:3667.48,cost:8706.09,gain:-378.75,gainpct:-4.35,day:139.69,holds:"META, MSFT, AMZN y UBER"},
+ {name:"Short Term",val:10126.34,invested:10126.34,cash:0,cost:11938.27,gain:-1811.93,gainpct:-15.18,day:369.08,holds:"Solo ORCL (81 acciones)"}
+];
+var positions=[
+ {t:"SPYM",n:"SPDR Portfolio S&P 500 ETF",acct:"NDX – SPY",qty:"170.5697",price:86.01,val:14670.70,cost:15029.20,gain:-358.50,gainpct:-2.39,day:78.46,daypct:0.54},
+ {t:"ORCL",n:"Oracle",acct:"Short Term",qty:"81",price:125.02,val:10126.34,cost:11938.27,gain:-1811.93,gainpct:-15.18,day:369.08,daypct:3.78},
+ {t:"ORCL",n:"Oracle",acct:"Activos Corto Plazo",qty:"75.7039",price:125.06,val:9467.53,cost:8999.99,gain:467.54,gainpct:5.19,day:348.24,daypct:3.82},
+ {t:"QQQM",n:"Invesco NASDAQ 100 ETF",acct:"NDX – SPY",qty:"18.2584",price:279.71,val:5107.06,cost:5019.97,gain:87.09,gainpct:1.73,day:12.05,daypct:0.24},
+ {t:"SOXX",n:"iShares Semiconductor ETF",acct:"Activos Corto Plazo",qty:"29.641",price:147.54,val:4373.23,cost:4599.96,gain:-226.73,gainpct:-4.93,day:-35.57,daypct:-0.81},
+ {t:"URA",n:"Global X Uranium ETF",acct:"Activos Corto Plazo",qty:"100",price:31.15,val:3115.00,cost:5885.28,gain:-2770.28,gainpct:-47.07,day:86.00,daypct:2.84},
+ {t:"META",n:"Meta Platforms",acct:"Lia",qty:"4",price:726.10,val:2904.40,cost:2548.01,gain:356.39,gainpct:13.99,day:54.56,daypct:1.91},
+ {t:"MSFT",n:"Microsoft",acct:"Lia",qty:"6.0908",price:460.41,val:2804.28,cost:3258.45,gain:-454.17,gainpct:-13.94,day:50.33,daypct:1.83},
+ {t:"AMZN",n:"Amazon.com",acct:"Lia",qty:"6.5717",price:268.88,val:1767.00,cost:1899.64,gain:-132.64,gainpct:-6.98,day:29.57,daypct:1.70},
+ {t:"QBTS",n:"D-Wave Quantum",acct:"Activos Corto Plazo",qty:"87.1148",price:10.70,val:932.13,cost:1866.00,gain:-933.87,gainpct:-50.05,day:24.39,daypct:2.69},
+ {t:"UBER",n:"Uber Technologies",acct:"Lia",qty:"14.1472",price:60.20,val:851.66,cost:999.99,gain:-148.33,gainpct:-14.83,day:5.23,daypct:0.62}
+];
+function fmt(n){return (n<0?"−$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtSigned(n){return (n>0?"+":"")+fmt(n);}
+function pctOf(n,base){return (n/base*100).toFixed(2)+"%";}
+function cls(n){return n>0?"pos":n<0?"neg":"";}
+
+(function(){
+  var off=25, svg='<circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--surface2)" stroke-width="6"></circle>';
+  assets.forEach(function(a){
+    var p=a.val/TOTAL*100;
+    svg+='<circle cx="21" cy="21" r="15.915" fill="none" stroke="'+a.c+'" stroke-width="6" stroke-dasharray="'+p.toFixed(2)+' '+(100-p).toFixed(2)+'" stroke-dashoffset="'+off.toFixed(2)+'"></circle>';
+    off-=p;
+  });
+  svg+='<text x="21" y="19.6" text-anchor="middle" font-size="3.9" font-weight="700" fill="currentColor">$77,209</text>'
+      +'<text x="21" y="23.8" text-anchor="middle" font-size="2.5" fill="var(--muted)">valor total</text>';
+  document.getElementById("donut").innerHTML=svg;
+  document.getElementById("legend").innerHTML=assets.map(function(a){
+    return '<div><span><i class="dot" style="background:'+a.c+'"></i><strong>'+a.t+'</strong> <span style="color:var(--muted)">'+a.n+'</span></span>'
+      +'<span class="mono">'+pctOf(a.val,TOTAL)+' <span class="amt">'+fmt(a.val)+'</span></span></div>';
+  }).join("");
+})();
+
+(function(){
+  var max=2770.28;
+  var rows=assets.filter(function(a){return a.gain!==undefined;})
+    .sort(function(a,b){return b.gain-a.gain;});
+  document.getElementById("glbars").innerHTML=rows.map(function(a){
+    var w=Math.abs(a.gain)/max*50;
+    var style=a.gain>=0
+      ? 'left:50%;width:'+w+'%;background:var(--pos)'
+      : 'right:50%;width:'+w+'%;background:var(--neg)';
+    return '<div class="gl-row"><span><strong>'+a.t+'</strong></span>'
+      +'<span class="gl-track"><span class="gl-fill" style="'+style+'"></span></span>'
+      +'<span class="gl-val mono '+cls(a.gain)+'">'+fmtSigned(a.gain)+'</span></div>';
+  }).join("");
+})();
+
+document.getElementById("accounts").innerHTML=accounts.map(function(a){
+  return '<div class="account"><div class="head"><h3>'+a.name+'</h3><span class="amt mono">'+fmt(a.val)+'</span></div>'
+    +'<div class="sharebar"><i style="width:'+(a.val/TOTAL*100).toFixed(1)+'%"></i></div>'
+    +'<dl>'
+    +'<dt>Participación en el total</dt><dd>'+pctOf(a.val,TOTAL)+'</dd>'
+    +'<dt>Posiciones</dt><dd style="font-family:inherit">'+a.holds+'</dd>'
+    +'<dt>Invertido</dt><dd>'+fmt(a.invested)+'</dd>'
+    +'<dt>Efectivo</dt><dd>'+fmt(a.cash)+'</dd>'
+    +'<dt>Costo</dt><dd>'+fmt(a.cost)+'</dd>'
+    +'<dt>Ganancia acumulada</dt><dd class="'+cls(a.gain)+'">'+fmtSigned(a.gain)+' ('+a.gainpct.toFixed(2)+'%)</dd>'
+    +'<dt>Cambio del día</dt><dd class="'+cls(a.day)+'">'+fmtSigned(a.day)+'</dd>'
+    +'</dl></div>';
+}).join("");
+
+var filterNames=["Todas","Activos Corto Plazo","NDX – SPY","Lia","Short Term"];
+var filtersEl=document.getElementById("filters");
+filtersEl.innerHTML=filterNames.map(function(f,i){
+  return '<button type="button" class="chip" data-f="'+f+'" aria-pressed="'+(i===0)+'">'+f+'</button>';
+}).join("");
+function renderPositions(f){
+  var rows=positions.filter(function(p){return f==="Todas"||p.acct===f;});
+  document.querySelector("#detail tbody").innerHTML=rows.map(function(p){
+    return '<tr><td><span class="ticker">'+p.t+'</span> <span class="company">'+p.n+'</span><br><span class="acct-tag">'+p.acct+'</span></td>'
+      +'<td class="num" data-l="Cantidad">'+p.qty+'</td>'
+      +'<td class="num" data-l="Precio">'+fmt(p.price)+'</td>'
+      +'<td class="num" data-l="Valor"><strong>'+fmt(p.val)+'</strong></td>'
+      +'<td class="num" data-l="% del total">'+pctOf(p.val,TOTAL)+'</td>'
+      +'<td class="num" data-l="Costo">'+fmt(p.cost)+'</td>'
+      +'<td class="num '+cls(p.gain)+'" data-l="Ganancia">'+fmtSigned(p.gain)+'<br><span class="subpct">'+(p.gainpct>0?"+":"")+p.gainpct.toFixed(2)+'%</span></td>'
+      +'<td class="num '+cls(p.day)+'" data-l="Cambio del día">'+fmtSigned(p.day)+'<br><span class="subpct">'+(p.daypct>0?"+":"")+p.daypct.toFixed(2)+'%</span></td></tr>';
+  }).join("");
+}
+filtersEl.addEventListener("click",function(e){
+  var btn=e.target.closest(".chip"); if(!btn) return;
+  filtersEl.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===btn?"true":"false");});
+  renderPositions(btn.getAttribute("data-f"));
+});
+renderPositions("Todas");
+
+document.querySelector("#cash tbody").innerHTML=accounts
+  .slice().sort(function(a,b){return b.cash-a.cash;})
+  .map(function(a){
+    return '<tr><td><strong>'+a.name+'</strong></td>'
+      +'<td class="num" data-l="Efectivo">'+fmt(a.cash)+'</td>'
+      +'<td class="num" data-l="% del efectivo">'+pctOf(a.cash,CASH)+'</td>'
+      +'<td class="num" data-l="% de su cuenta">'+pctOf(a.cash,a.val)+'</td></tr>';
+  }).join("");
+</script>
+</body>
+</html>
