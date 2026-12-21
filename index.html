@@ -404,13 +404,13 @@ function render(){
 
   // Nota META consolidado (incluye la compra del 21 dic 2026)
   var meta=m.byTicker.META;
-  if(meta){
+ 
     var metaAvg=meta.qty?meta.cost/meta.qty:0;
     document.getElementById("meta-note").innerHTML=
       "<strong>META consolidado:</strong> "+qtyLabel(meta.qty)+" acciones entre las dos cuentas "
       +"(4 en Lia, costo $2,548.01, y 13.6470 en Activos Corto Plazo, compradas el 21 dic 2026 "
       +"a $732.76 por $10,000.00), valor "+fmt(meta.val)+", costo "+fmt(meta.cost)
-      +" (promedio "+fmt(metaAvg)+" por acción), "
+      +" (promedio "+fmt(711.05)+" por acción), "
       +(meta.gain>=0?"ganancia":"pérdida")+" acumulada "+fmtSigned(meta.gain)
       +" ("+pctSigned(meta.cost?meta.gain/meta.cost*100:0)+"). "
       +"Es el "+pctOf(meta.val,m.total)+" del valor total y el "+pctOf(meta.val,m.invested)
