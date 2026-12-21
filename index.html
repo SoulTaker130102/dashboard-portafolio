@@ -372,6 +372,7 @@ function render(){
     return '<tr><td><span class="ticker">'+p.t+'</span> <span class="company">'+esc(p.n)+'</span><br><span class="acct-tag">'+esc(p.acct)+'</span></td>'
       +'<td class="num" data-l="Cantidad">'+qtyLabel(p.qty)+'</td>'
       +'<td class="num" data-l="Precio">'+fmt(p.price)+'</td>'
+      +'<td\u0020class="num"\u0020data-l="Promedio">'+fmt(p.qty?p.cost/p.qty:0)+'</td>'
       +'<td class="num" data-l="Valor"><strong>'+fmt(p.val)+'</strong></td>'
       +'<td class="num" data-l="% del total">'+pctOf(p.val,m.total)+'</td>'
       +'<td class="num" data-l="Costo">'+fmt(p.cost)+'</td>'
