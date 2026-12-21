@@ -2,14 +2,21 @@ name: Update prices
 on:
   schedule:
     - cron: "3,8,13,18,23,28,33,38,43,48,53,58 13-21 * * 1-5"
+    - cron: "4,9,14,19,24,29,34,39,44,49,54,59 13-21 * * 1-5"
+    - cron: "6,11,16,21,26,31,36,41,46,51,56 13-21 * * 1-5"
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -19,4 +26,5 @@ jobs:
           git config user.email "actions@github.com"
           git add prices.json
           git diff --cached --quiet || git commit -m "Update prices"
+          git pull --rebase origin main
           git push
