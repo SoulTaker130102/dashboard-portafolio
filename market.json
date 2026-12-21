@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-21T23:06:23.812885+00:00",
+  "updated_at": "2026-12-21T23:11:20.182113+00:00",
   "source": "CNN Fear & Greed + Yahoo Finance",
   "fear_greed": {
     "score": 40,
     "rating": "fear",
-    "timestamp": "2026-12-21T22:49:05+00:00",
+    "timestamp": "2026-12-21T22:54:08+00:00",
     "previous_close": 39
   },
   "vix": {
