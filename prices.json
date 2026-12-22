@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-22T21:55:16.136380+00:00",
+  "updated_at": "2026-12-22T21:55:48.424326+00:00",
   "source": "Yahoo Finance",
   "prices": {
     "ORCL": {
-      "price": 118.846,
+      "price": 118.758,
       "prev_close": 120.98
     },
     "QBTS": {
@@ -23,7 +23,7 @@
       "prev_close": 269.62
     },
     "META": {
-      "price": 732.5,
+      "price": 732.6,
       "prev_close": 722.49
     },
     "MSFT": {
