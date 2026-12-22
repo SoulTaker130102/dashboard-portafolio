@@ -190,7 +190,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;border-top:1px solid va
 </section>
 
 <footer>
-  <p>Cantidades, costos y efectivo fijos según los cuatro CSV de posiciones de Schwab del 21 de diciembre de 2026 (descargados entre las 9:06 y las 9:11 AM ET; Short Term 9:06, NDX – SPY 9:09, Lia 9:10, Activos Corto Plazo 9:11), más dos compras del 21 de diciembre de 2026: META en Activos Corto Plazo, 13.6470 acciones a $732.76 por acción ($10,000.00), con el efectivo de esa cuenta reducido de $13,271.72 a $3,271.72; y 1 acción de MSFT en Lia a $460.91, con lo que MSFT en Lia pasa de 6.0908 acciones (costo $3,258.45) a 7.0908 acciones (costo $3,719.36, promedio $524.53 por acción) y el efectivo de Lia baja de $3,667.48 a $3,206.57. Fondeo 21 dic 2026: $6,544.00 a Short Term para posibles caídas. El efectivo total queda en $17,173.02 y el costo total del portafolio en $72,505.67. Los precios se leen de <span class="mono">prices.json</span> en este mismo sitio, que se regenera cada ~5 minutos en horario de mercado desde Yahoo Finance; esta página lo revisa al abrir y cada 60 segundos. No es tick a tick: entre regeneraciones el precio mostrado es el de la última actualización indicada arriba. Si <span class="mono">prices.json</span> no está disponible, se muestra el corte CSV del 21 dic 2026, 9:10 AM ET, con la compra de META a su precio de compra de $732.76 y MSFT a $460.91, el precio de la última acción comprada. Si compras o vendes, hace falta un CSV nuevo para que cantidades, costos y efectivo vuelvan a cuadrar.</p>
+  <p>Cantidades, costos y efectivo fijos según los cuatro CSV de posiciones de Schwab del 21 de diciembre de 2026 (descargados entre las 9:06 y las 9:11 AM ET; Short Term 9:06, NDX – SPY 9:09, Lia 9:10, Activos Corto Plazo 9:11), más dos compras del 21 de diciembre de 2026: META en Activos Corto Plazo, 13.6470 acciones a $732.76 por acción ($10,000.00), con el efectivo de esa cuenta reducido de $13,271.72 a $3,271.72; y 1 acción de MSFT en Lia a $460.91, con lo que MSFT en Lia pasa de 6.0908 acciones (costo $3,258.45) a 7.0908 acciones (costo $3,719.36, promedio $524.53 por acción) y el efectivo de Lia baja de $3,667.48 a $3,206.57. Fondeo 21 dic 2026: $6,544.00 a Short Term para posibles caídas. Compra 22 dic 2026: SOXX en Activos Corto Plazo, 21.4366 acciones a $139.9474 ($3,000.00); SOXX pasa a 51.0776 acciones, costo $7,599.96, promedio $148.79, y el efectivo de esa cuenta baja de $3,271.72 a $271.72. El efectivo total queda en $14,173.02 y el costo total del portafolio en $75,505.67. Los precios se leen de <span class="mono">prices.json</span> en este mismo sitio, que se regenera cada ~5 minutos en horario de mercado desde Yahoo Finance; esta página lo revisa al abrir y cada 60 segundos. No es tick a tick: entre regeneraciones el precio mostrado es el de la última actualización indicada arriba. Si <span class="mono">prices.json</span> no está disponible, se muestra el corte CSV del 21 dic 2026, 9:10 AM ET, con la compra de META a su precio de compra de $732.76 y MSFT a $460.91, el precio de la última acción comprada. Si compras o vendes, hace falta un CSV nuevo para que cantidades, costos y efectivo vuelvan a cuadrar.</p>
 </footer>
 </div>
 
@@ -203,7 +203,7 @@ var POSITIONS=[
  {t:"ORCL",n:"Oracle",acct:"Short Term",qty:81,price:125.02,cost:11938.27,day:369.08},
  {t:"ORCL",n:"Oracle",acct:"Activos Corto Plazo",qty:75.7039,price:125.06,cost:8999.99,day:348.24},
  {t:"QQQM",n:"Invesco NASDAQ 100 ETF",acct:"NDX – SPY",qty:18.2584,price:279.71,cost:5019.97,day:12.05},
- {t:"SOXX",n:"iShares Semiconductor ETF",acct:"Activos Corto Plazo",qty:29.641,price:147.54,cost:4599.96,day:-35.57},
+ {t:"SOXX",n:"iShares Semiconductor ETF",acct:"Activos Corto Plazo",qty:51.0776,price:147.54,cost:7599.96,day:-35.57},
  {t:"URA",n:"Global X Uranium ETF",acct:"Activos Corto Plazo",qty:100,price:31.15,cost:5885.28,day:86.00},
  {t:"META",n:"Meta Platforms",acct:"Lia",qty:4,price:726.10,cost:2548.01,day:54.56},
  {t:"META",n:"Meta Platforms",acct:"Activos Corto Plazo",qty:13.6470,price:732.76,cost:10000.00,day:0},
@@ -213,7 +213,7 @@ var POSITIONS=[
  {t:"UBER",n:"Uber Technologies",acct:"Lia",qty:14.1472,price:60.20,cost:999.99,day:5.23}
 ];
 var ACCOUNTS=[
- {name:"Activos Corto Plazo",cash:3271.72,holds:"META, ORCL, SOXX, URA y QBTS"},
+ {name:"Activos Corto Plazo",cash:271.72,holds:"META, ORCL, SOXX, URA y QBTS"},
  {name:"NDX – SPY",cash:4150.73,holds:"SPYM y QQQM"},
  {name:"Lia",cash:3206.57,holds:"META, MSFT, AMZN y UBER"},
  {name:"Short Term",cash:6544,holds:"Solo ORCL (81 acciones)"}
