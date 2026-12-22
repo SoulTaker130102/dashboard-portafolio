@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-22T12:36:15.767392+00:00",
+  "updated_at": "2026-12-22T12:41:37.176262+00:00",
   "source": "CNN Fear & Greed + Yahoo Finance",
   "fear_greed": {
     "score": 42,
     "rating": "fear",
-    "timestamp": "2026-12-22T12:20:31+00:00",
+    "timestamp": "2026-12-22T12:25:31+00:00",
     "previous_close": 40
   },
   "vix": {
-    "price": 17.74,
+    "price": 17.71,
     "prev_close": 17.0,
-    "change_pct": 4.35,
-    "market_time": 1797942061
+    "change_pct": 4.18,
+    "market_time": 1797942391
   },
   "sp500": {
     "price": 7349.16,
