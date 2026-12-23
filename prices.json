@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T04:25:14.344935+00:00",
+  "updated_at": "2026-12-23T04:30:15.903359+00:00",
   "source": "Yahoo Finance",
   "prices": {
     "ORCL": {
@@ -11,7 +11,7 @@
       "prev_close": 10.49
     },
     "SOXX": {
-      "price": 138.4,
+      "price": 138.49,
       "prev_close": 147.52
     },
     "URA": {
@@ -35,7 +35,7 @@
       "prev_close": 60.42
     },
     "QQQM": {
-      "price": 274.14,
+      "price": 274.22,
       "prev_close": 279.21
     },
     "SPYM": {
