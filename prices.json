@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T06:45:33.956256+00:00",
+  "updated_at": "2026-12-23T06:50:16.887594+00:00",
   "source": "Yahoo Finance",
   "prices": {
     "ORCL": {
@@ -19,15 +19,15 @@
       "prev_close": 30.26
     },
     "AMZN": {
-      "price": 272.12,
+      "price": 272.18,
       "prev_close": 269.62
     },
     "META": {
-      "price": 727.32,
+      "price": 726.59,
       "prev_close": 722.49
     },
     "MSFT": {
-      "price": 457.42,
+      "price": 457.41,
       "prev_close": 458.76
     },
     "UBER": {
