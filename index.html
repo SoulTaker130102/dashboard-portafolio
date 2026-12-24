@@ -129,7 +129,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;border-top:1px solid va
 .w-pos .r3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:3px}
 .w-pos .prom{color:rgba(255,255,255,.68);font-size:15px}
 .w-pos .prom b{color:#fff;font-family:"IBM Plex Mono",monospace}
-.w-pos .px{font-size:25px;font-weight:800;font-family:"IBM Plex Mono",monospace}
+.w-pos .px{font-size:25px;font-weight:800;font-family:"IBM Plex Mono",monospace;color:#30d158}
 @media(max-width:560px){.w-total{font-size:42px}.w-pos .px{font-size:20px}.w-pos .tk{font-size:17px}.w-box .w-val{font-size:22px}}
 @media print{ body{background:#fff;color:#111} .card,.kpi,.account{break-inside:avoid} .controls,.refresh-btn{display:none} }
 
@@ -387,7 +387,7 @@ function renderWidget(m){
       return '<div class="w-pos" style="flex:0 0 50%;width:50%;max-width:50%;box-sizing:border-box;overflow:hidden"><div class="r1"><span class="tk" style="color:'+((BRAND[a.t]||{}).c||"#fff")+'">'+logoBadge(a.t)+a.t+'</span>'
         +'<span class="wt">'+pctOf(a.val,m.total)+'</span></div>'
         +'<div class="r2 '+cls(a.day)+'">'+pctSigned(dpct)+' <small>hoy</small></div>'
-        +'<div class="r3"><span class="prom">prom. <b>'+fmt(prom)+'</b></span><span class="px">'+fmt(price)+'</span></div></div>';
+        +'<div class="r3"><span class="prom">prom. <b>'+fmt(prom)+'</b></span><span class="px" style="color:#30d158">'+fmt(price)+'</span></div></div>';
     }).join("")+'</div>';
   el.innerHTML=html;
 }
