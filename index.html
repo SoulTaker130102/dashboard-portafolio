@@ -134,6 +134,44 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;border-top:1px solid va
 .w-pos .px{font-size:25px;font-weight:800;font-family:"IBM Plex Mono",monospace}
 @media(max-width:560px){.w-total{font-size:42px}.w-pos .px{font-size:20px}.w-pos .tk{font-size:17px}.w-box .w-val{font-size:22px}}
 @media print{ body{background:#fff;color:#111} .card,.kpi,.account{break-inside:avoid} .controls,.refresh-btn{display:none} }
+
+/* Ajuste móvil 24 dic: grid real de 2 columnas sin encimados (~360px) */
+.widget-card{width:100%;min-width:0;overflow:hidden}
+.w-head{min-width:0}.w-head .w-title,.w-head .w-time{white-space:nowrap}
+.w-total,.w-day{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-boxes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.w-box{min-width:0;overflow:hidden}.w-box .w-val,.w-box p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;width:100%;min-width:0}
+.w-pos{min-width:0;max-width:100%;overflow:hidden;box-sizing:border-box}
+.w-pos .r1,.w-pos .r2,.w-pos .r3{min-width:0;max-width:100%}
+.w-pos .tk{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-pos .tk img,.w-pos .logo-badge{flex:none}
+.w-pos .wt,.w-pos .r2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-pos .prom{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.w-pos .px{white-space:nowrap;flex:none}
+@media(max-width:560px){
+ .widget-card{padding:16px;border-radius:22px}
+ .w-head .w-title{font-size:12px}.w-head .w-time{font-size:12px;gap:5px}
+ .w-total{font-size:38px}.w-day{font-size:16px}
+ .w-boxes{gap:10px}.w-box{padding:12px;border-radius:14px}
+ .w-box label{font-size:11px}.w-box .w-val{font-size:20px}.w-box p{font-size:12px}
+ .w-grid{column-gap:14px}
+ .w-pos{padding:11px 0 9px}
+ .w-pos .r1{gap:5px}.w-pos .tk{font-size:15px;gap:5px}
+ .w-pos .tk img{width:24px;height:24px;border-radius:7px}
+ .w-pos .logo-badge{width:24px;height:24px;border-radius:7px;margin-right:5px}
+ .w-pos .logo-badge svg{width:15px;height:15px}
+ .w-pos .wt{font-size:12px}
+ .w-pos .r2{font-size:13px}
+ .w-pos .r3{flex-direction:column;align-items:flex-start;gap:1px}
+ .w-pos .prom{font-size:12px}
+ .w-pos .px{font-size:19px;line-height:1.15}
+}
+@media(max-width:380px){
+ .w-total{font-size:34px}.w-day{font-size:14px}
+ .w-box .w-val{font-size:18px}
+ .w-grid{column-gap:12px}.w-pos .tk{font-size:14px}.w-pos .px{font-size:17px}
+}
 </style>
 </head>
 <body>
