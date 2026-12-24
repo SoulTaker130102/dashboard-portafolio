@@ -106,6 +106,33 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;border-top:1px solid va
   tfoot td:first-child{display:flex}
   tfoot td:first-child::before{display:none}
 }
+/* ---- Vista widget (como el espacio Muse) ---- */
+.widget-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:22px 0 12px}
+.widget-bar span{color:var(--muted);font-weight:600}
+.widget-card{background:#2c2c2e;border:1px solid rgba(255,255,255,.18);border-radius:28px;padding:22px;max-width:640px;box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.w-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.w-head .w-title{letter-spacing:.14em;font-size:13px;font-weight:700;color:rgba(255,255,255,.72)}
+.w-head .w-time{color:rgba(255,255,255,.72);font-size:14px;display:flex;align-items:center;gap:7px}
+.w-total{font-size:52px;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:8px 0 4px;font-family:"IBM Plex Mono",monospace}
+.w-day{font-size:19px;font-weight:700;font-family:"IBM Plex Mono",monospace}
+.w-day small{color:rgba(255,255,255,.65);font-weight:500;font-family:inherit}
+.w-boxes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 6px}
+.w-box{border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px}
+.w-box label{font-size:12px;letter-spacing:.1em;font-weight:700;color:rgba(255,255,255,.68)}
+.w-box .w-val{font-size:28px;font-weight:800;margin:6px 0 3px;font-family:"IBM Plex Mono",monospace}
+.w-box p{margin:0;color:rgba(255,255,255,.65);font-size:14px}
+.w-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;margin-top:10px}
+.w-pos{padding:13px 0 11px;border-bottom:1px solid rgba(255,255,255,.13)}
+.w-pos .r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.w-pos .tk{font-size:20px;font-weight:800;display:flex;align-items:center}
+.w-pos .wt{color:rgba(255,255,255,.72);font-size:16px}
+.w-pos .r2{font-weight:700;font-size:16px;margin-top:3px}
+.w-pos .r2 small{color:rgba(255,255,255,.65);font-weight:500}
+.w-pos .r3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:3px}
+.w-pos .prom{color:rgba(255,255,255,.68);font-size:15px}
+.w-pos .prom b{color:#fff;font-family:"IBM Plex Mono",monospace}
+.w-pos .px{font-size:25px;font-weight:800;font-family:"IBM Plex Mono",monospace}
+@media(max-width:560px){.w-total{font-size:42px}.w-pos .px{font-size:20px}.w-pos .tk{font-size:17px}.w-box .w-val{font-size:22px}}
 @media print{ body{background:#fff;color:#111} .card,.kpi,.account{break-inside:avoid} .controls,.refresh-btn{display:none} }
 </style>
 </head>
@@ -124,6 +151,14 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;border-top:1px solid va
     <button type="button" class="refresh-btn" id="refresh-btn">Actualizar ahora</button>
   </div>
 </header>
+
+<div class="widget-bar" role="group" aria-label="Tamaño del widget">
+  <span>Widget:</span>
+  <button type="button" class="chip w-size" data-size="chico" aria-pressed="false">Chico</button>
+  <button type="button" class="chip w-size" data-size="mediano" aria-pressed="false">Mediano</button>
+  <button type="button" class="chip w-size" data-size="grande" aria-pressed="true">Grande</button>
+</div>
+<div class="widget-card" id="widget-card" aria-label="Vista widget del portafolio"></div>
 
 <div class="kpis">
   <div class="kpi highlight"><label>Valor total</label><div class="val mono" id="kpi-total">—</div><p id="kpi-total-sub">—</p></div>
@@ -245,6 +280,8 @@ var CSV_LABEL="corte CSV 21 dic 2026, 9:10 AM ET + compras META y MSFT + fondeo 
 var quotes={};
 var currentFilter="Todas";
 var live=false;
+var widgetSize="grande";
+var lastWhen=null;
 
 function fmt(n){return (n<0?"−$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
 function fmtSigned(n){return (n>0?"+":"")+fmt(n);}
@@ -293,8 +330,37 @@ function compute(){
     gain:gain,gainpct:cost?gain/cost*100:0};
 }
 
+function fmt0(n){return (n<0?"−$":"$")+Math.round(Math.abs(n)).toLocaleString("en-US");}
+function renderWidget(m){
+  var el=document.getElementById("widget-card"); if(!el) return;
+  var when=lastWhen?new Intl.DateTimeFormat("es-MX",{timeZone:"America/Mexico_City",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}).format(lastWhen):"corte CSV";
+  var dayPct=m.total-m.day?(m.day/(m.total-m.day)*100):0;
+  var html='<div class="w-head"><span class="w-title">PORTAFOLIO</span>'
+    +'<span class="w-time"><span class="live-dot'+(live?" on":" off")+'"></span>'+esc(when)+'</span></div>'
+    +'<div class="w-total">'+fmt0(m.total)+'</div>'
+    +'<div class="w-day '+cls(m.day)+'">'+(m.day>=0?"▲ ":"▼ ")+(m.day>0?"+":"")+fmt0(m.day).replace("−","-")+'&nbsp;&nbsp;'+pctSigned(dayPct)+' <small>hoy</small></div>';
+  if(widgetSize!=="chico"){
+    html+='<div class="w-boxes">'
+      +'<div class="w-box"><label>EFECTIVO</label><div class="w-val">'+fmt0(m.cash)+'</div><p>'+pctOf(m.cash,m.total)+' del total</p></div>'
+      +'<div class="w-box"><label>GANANCIA</label><div class="w-val '+cls(m.gain)+'">'+(m.gain>0?"+":"")+fmt0(m.gain).replace("−","-")+'</div><p>'+pctSigned(m.gainpct)+' sobre costo</p></div>'
+      +'</div>';
+  }
+  if(widgetSize==="grande"){
+    var list=m.assets.filter(function(a){return a.t!=="Efectivo";});
+    html+='<div class="w-grid">'+list.map(function(a){
+      var price=a.qty?a.val/a.qty:0, prom=a.qty?a.cost/a.qty:0;
+      var dpct=(a.val-a.day)?a.day/(a.val-a.day)*100:0;
+      return '<div class="w-pos"><div class="r1"><span class="tk" style="color:'+((BRAND[a.t]||{}).c||"#fff")+'">'+logoBadge(a.t)+a.t+'</span>'
+        +'<span class="wt">'+pctOf(a.val,m.total)+'</span></div>'
+        +'<div class="r2 '+cls(a.day)+'">'+pctSigned(dpct)+' <small>hoy</small></div>'
+        +'<div class="r3"><span class="prom">prom. <b>'+fmt(prom)+'</b></span><span class="px">'+fmt(price)+'</span></div></div>';
+    }).join("")+'</div>';
+  }
+  el.innerHTML=html;
+}
 function render(){
   var m=compute();
+  renderWidget(m);
 
   // KPIs
   document.getElementById("kpi-total").textContent=fmt(m.total);
@@ -430,7 +496,7 @@ function render(){
     document.getElementById("meta-note").innerHTML=
       "<strong>META:</strong> "+qtyLabel(meta.qty)+" acciones en Lia "
       +"(el lote de 13.6470 comprado el 21 dic 2026 a $732.76 se vendió el 24 dic a $738.39), "
-      valor "+fmt(meta.val)+", costo "+fmt(meta.cost)
+      +"valor "+fmt(meta.val)+", costo "+fmt(meta.cost)
       +" (promedio "+fmt(metaAvg)+" por acción), "
       +(meta.gain>=0?"ganancia":"pérdida")+" acumulada "+fmtSigned(meta.gain)
       +" ("+pctSigned(meta.cost?meta.gain/meta.cost*100:0)+"). "
@@ -511,8 +577,9 @@ function fetchPrices(){
       });
       if(!applied) throw new Error("sin precios válidos");
       live=true;
-      render();
       var when=data.updated_at?new Date(data.updated_at):new Date();
+      lastWhen=isNaN(when.getTime())?new Date():when;
+      render();
       if(isNaN(when.getTime())) when=new Date();
       var src=data.source?(" · "+data.source):"";
       setStatus("live","<strong>Estado:</strong> en vivo"+esc(src),fmtTime(when));
@@ -527,6 +594,13 @@ function fetchPrices(){
     .then(function(){ fetching=false; btn.disabled=false; });
 }
 document.getElementById("refresh-btn").addEventListener("click",fetchPrices);
+document.querySelectorAll(".w-size").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    document.querySelectorAll(".w-size").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+    widgetSize=btn.getAttribute("data-size");
+    render();
+  });
+});
 
 render();          // pinta de inmediato con el snapshot CSV
 fetchPrices();     // intenta precios en vivo al cargar
