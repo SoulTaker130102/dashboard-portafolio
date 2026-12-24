@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
@@ -172,6 +172,14 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;border-top:1px solid va
  .w-box .w-val{font-size:18px}
  .w-grid{column-gap:12px}.w-pos .tk{font-size:14px}.w-pos .px{font-size:17px}
 }
+
+/* Fix 24 dic v2: 2 columnas sin depender de grid (WebView/caché) */
+.w-grid{display:flex!important;flex-wrap:wrap!important;width:100%!important;gap:0!important;column-gap:0!important}
+.w-pos{flex:0 0 50%!important;width:50%!important;max-width:50%!important;box-sizing:border-box!important;overflow:hidden!important;padding-right:12px}
+.w-pos:nth-child(even){padding-right:0;padding-left:12px}
+.w-boxes{display:flex!important;flex-wrap:wrap!important;gap:0!important}
+.w-box{flex:1 1 0!important;min-width:0!important}
+.w-box+.w-box{margin-left:10px}
 </style>
 </head>
 <body>
@@ -378,17 +386,17 @@ function renderWidget(m){
     +'<div class="w-total">'+fmt0(m.total)+'</div>'
     +'<div class="w-day '+cls(m.day)+'">'+(m.day>=0?"▲ ":"▼ ")+(m.day>0?"+":"")+fmt0(m.day).replace("−","-")+'&nbsp;&nbsp;'+pctSigned(dayPct)+' <small>hoy</small></div>';
   if(widgetSize!=="chico"){
-    html+='<div class="w-boxes">'
+    html+='<div class="w-boxes" style="display:flex;flex-wrap:wrap">'
       +'<div class="w-box"><label>EFECTIVO</label><div class="w-val">'+fmt0(m.cash)+'</div><p>'+pctOf(m.cash,m.total)+' del total</p></div>'
       +'<div class="w-box"><label>GANANCIA</label><div class="w-val '+cls(m.gain)+'">'+(m.gain>0?"+":"")+fmt0(m.gain).replace("−","-")+'</div><p>'+pctSigned(m.gainpct)+' sobre costo</p></div>'
       +'</div>';
   }
   if(widgetSize==="grande"){
     var list=m.assets.filter(function(a){return a.t!=="Efectivo";});
-    html+='<div class="w-grid">'+list.map(function(a){
+    html+='<div class="w-grid" style="display:flex;flex-wrap:wrap;width:100%">'+list.map(function(a){
       var price=a.qty?a.val/a.qty:0, prom=a.qty?a.cost/a.qty:0;
       var dpct=(a.val-a.day)?a.day/(a.val-a.day)*100:0;
-      return '<div class="w-pos"><div class="r1"><span class="tk" style="color:'+((BRAND[a.t]||{}).c||"#fff")+'">'+logoBadge(a.t)+a.t+'</span>'
+      return '<div class="w-pos" style="flex:0 0 50%;width:50%;max-width:50%;box-sizing:border-box;overflow:hidden"><div class="r1"><span class="tk" style="color:'+((BRAND[a.t]||{}).c||"#fff")+'">'+logoBadge(a.t)+a.t+'</span>'
         +'<span class="wt">'+pctOf(a.val,m.total)+'</span></div>'
         +'<div class="r2 '+cls(a.day)+'">'+pctSigned(dpct)+' <small>hoy</small></div>'
         +'<div class="r3"><span class="prom">prom. <b>'+fmt(prom)+'</b></span><span class="px">'+fmt(price)+'</span></div></div>';
