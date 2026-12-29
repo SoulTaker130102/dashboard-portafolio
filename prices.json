@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-29T00:38:07.812020+00:00",
+  "updated_at": "2026-12-29T00:38:59.359636+00:00",
   "source": "Yahoo Finance",
   "prices": {
     "ORCL": {
-      "price": 117.83,
+      "price": 117.788,
       "prev_close": 120.04
     },
     "QBTS": {
-      "price": 8.786,
+      "price": 8.8,
       "prev_close": 9.18
     },
     "SOXX": {
