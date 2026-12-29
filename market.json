@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T22:01:07.422781+00:00",
+  "updated_at": "2026-12-29T22:06:10.824216+00:00",
   "source": "CNN Fear & Greed + Yahoo Finance",
   "fear_greed": {
     "score": 49,
@@ -23,6 +23,6 @@
     "price": 24936.33,
     "prev_close": 25090.63,
     "change_pct": -0.61,
-    "market_time": 1798581665
+    "market_time": 1798581968
   }
 }
