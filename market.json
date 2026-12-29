@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-29T14:46:09.950919+00:00",
+  "updated_at": "2026-12-29T14:51:12.592087+00:00",
   "source": "CNN Fear & Greed + Yahoo Finance",
   "fear_greed": {
     "score": 52,
     "rating": "neutral",
-    "timestamp": "2026-12-29T14:45:11+00:00",
+    "timestamp": "2026-12-29T14:50:22+00:00",
     "previous_close": 52
   },
   "vix": {
-    "price": 15.67,
+    "price": 15.51,
     "prev_close": 15.43,
-    "change_pct": 1.56,
-    "market_time": 1798554661
+    "change_pct": 0.52,
+    "market_time": 1798554946
   },
   "sp500": {
-    "price": 7414.84,
+    "price": 7408.39,
     "prev_close": 7418.97,
-    "change_pct": -0.06,
-    "market_time": 1798555568
+    "change_pct": -0.14,
+    "market_time": 1798555864
   },
   "nasdaq": {
-    "price": 25086.23,
+    "price": 25051.82,
     "prev_close": 25090.63,
-    "change_pct": -0.02,
-    "market_time": 1798555565
+    "change_pct": -0.15,
+    "market_time": 1798555863
   }
 }
