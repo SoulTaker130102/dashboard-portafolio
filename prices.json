@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T04:15:07.094415+00:00",
+  "updated_at": "2026-12-30T04:20:11.204894+00:00",
   "source": "Yahoo Finance",
   "prices": {
     "ORCL": {
@@ -11,7 +11,7 @@
       "prev_close": 8.72
     },
     "SOXX": {
-      "price": 140.23,
+      "price": 140.28,
       "prev_close": 142.61
     },
     "URA": {
@@ -19,7 +19,7 @@
       "prev_close": 30.42
     },
     "AMZN": {
-      "price": 274.15,
+      "price": 274.28,
       "prev_close": 274.04
     },
     "META": {
