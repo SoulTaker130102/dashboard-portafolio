@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T01:00:07.239203+00:00",
+  "updated_at": "2026-12-31T01:05:06.139701+00:00",
   "source": "Yahoo Finance",
   "prices": {
     "ORCL": {
@@ -35,7 +35,7 @@
       "prev_close": 58.86
     },
     "QQQM": {
-      "price": 275.75,
+      "price": 276.1,
       "prev_close": 277.83
     },
     "SPYM": {
