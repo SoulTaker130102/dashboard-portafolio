@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T09:00:04.344755+00:00",
+  "updated_at": "2026-12-31T09:05:05.934699+00:00",
   "source": "Yahoo Finance",
   "prices": {
     "ORCL": {
@@ -11,7 +11,7 @@
       "prev_close": 8.99
     },
     "SOXX": {
-      "price": 136.5,
+      "price": 136.36,
       "prev_close": 139.97
     },
     "URA": {
@@ -19,15 +19,15 @@
       "prev_close": 30.0247
     },
     "AMZN": {
-      "price": 269.572,
+      "price": 269.45,
       "prev_close": 273.99
     },
     "META": {
-      "price": 699.0,
+      "price": 697.5,
       "prev_close": 722.07
     },
     "MSFT": {
-      "price": 460.18,
+      "price": 460.0,
       "prev_close": 461.84
     },
     "UBER": {
@@ -35,11 +35,11 @@
       "prev_close": 58.86
     },
     "QQQM": {
-      "price": 274.7,
+      "price": 274.75,
       "prev_close": 277.83
     },
     "SPYM": {
-      "price": 85.52,
+      "price": 85.56,
       "prev_close": 86.62
     }
   }
