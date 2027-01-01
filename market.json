@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T04:41:01.143191+00:00",
+  "updated_at": "2027-01-01T04:46:02.434718+00:00",
   "source": "CNN Fear & Greed + Yahoo Finance",
   "fear_greed": {
     "score": 41,
@@ -17,7 +17,7 @@
     "price": 7265.61,
     "prev_close": 7331.44,
     "change_pct": -0.9,
-    "market_time": 1798750800
+    "market_time": 1798752626
   },
   "nasdaq": {
     "price": 24493.17,
